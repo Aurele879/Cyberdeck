@@ -1,5 +1,7 @@
 ## 🌃 Cyberdeck
-<img src="assets/logo.png"></img>
+<p align="center">
+  <img src="assets/logo.png"></img>
+</p>
 
 ## 📖 Overview
 A mod manager for cyberpunk 2077, can be used to install, uninstall, and check what mods are installed in the game files.
