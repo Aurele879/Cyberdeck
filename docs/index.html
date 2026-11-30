@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyberdeck — Cyberpunk 2077 Mod Manager</title>
+  <meta name="description" content="Cyberdeck is a lightweight command-line mod manager for Cyberpunk 2077 on Windows 10 and 11." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0C10;
+      --ink: #F3F4F6;
+      --ink-muted: #9CA3AF;
+      --accent: #F5E018;
+      --accent-hover: #FFE92E;
+      --border: rgba(243, 244, 246, 0.22);
+      --border-light: rgba(243, 244, 246, 0.12);
+      --surface: #12141A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      padding: 3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 980px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    /* Top Editorial Header (Schema: Logo + Cyberdeck) */
+    .header-band {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(12px);
+      animation: reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .logo-cell {
+      padding: 2.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .logo-mark {
+      width: 84px;
+      height: 84px;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .header-band:hover .logo-mark {
+      transform: rotate(45deg);
+    }
+
+    .logo-mark svg {
+      width: 52px;
+      height: 52px;
+      fill: #0B0C10;
+      stroke: none;
+    }
+
+    .title-cell {
+      padding: 2.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .title-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .lang-toggle {
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.25rem 0.6rem;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lang-toggle:hover {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .title-cell h1 {
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    /* Bottom Asymmetric Grid (Schema: Explanation + Actions) */
+    .content-band {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .editorial-col {
+      padding: 3rem;
+      border-right: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .editorial-col h2 {
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+    }
+
+    .editorial-col p {
+      color: var(--ink-muted);
+      margin-bottom: 1.75rem;
+      font-size: 0.98rem;
+    }
+
+    .spec-list {
+      list-style: none;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .spec-list li {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.94rem;
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+
+    .spec-index {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-list code {
+      font-size: 0.84rem;
+      background: rgba(26, 26, 26, 0.06);
+      padding: 0.1rem 0.35rem;
+      border-radius: 2px;
+    }
+
+    /* Actions Column */
+    .actions-col {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .actions-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-radius: 2px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0B0C10;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-primary:hover svg {
+      transform: translateY(2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-secondary:hover svg {
+      transform: translateX(3px);
+    }
+
+    .meta-block {
+      width: 100%;
+      border-top: 1px solid var(--border-light);
+      padding-top: 1.25rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .meta-block strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    footer {
+      width: 100%;
+      max-width: 980px;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      opacity: 0;
+      animation: reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .header-band,
+      .content-band {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1.75rem 2rem;
+      }
+
+      .title-cell,
+      .editorial-col,
+      .actions-col {
+        padding: 2rem;
+      }
+
+      .editorial-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .header-band,
+      .content-band,
+      footer {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .logo-mark,
+      .btn,
+      .btn svg {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <!-- En-tête : Logo + Titre -->
+    <header class="header-band">
+      <div class="logo-cell">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="title-cell">
+        <div class="title-top-row">
+          <span class="kicker" data-i18n="kicker">CLI Utility — Windows 10 &amp; 11</span>
+          <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">FR</button>
+        </div>
+        <h1>Cyberdeck</h1>
+        <p class="lead" data-i18n="lead">Command-line mod manager to install, list, and remove your mods in Cyberpunk 2077.</p>
+      </div>
+    </header>
+
+    <!-- Corps : Explication fidèle au code + Actions -->
+    <section class="content-band" aria-label="Overview and download">
+      <div class="editorial-col">
+        <h2 data-i18n="howTitle">How it works</h2>
+        <p data-i18n="howDesc">
+          Cyberdeck centralizes your mod archives without a heavy graphical interface. Everything runs from the keyboard in the main terminal menu.
+        </p>
+
+        <ul class="spec-list">
+          <li>
+            <span class="spec-index">01</span>
+            <span data-i18n="spec1">Multi-selection of <code>.zip</code> archives through the native Windows file dialog.</span>
+          </li>
+          <li>
+            <span class="spec-index">02</span>
+            <span data-i18n="spec2">Extraction path validation and conflict warning before overwriting existing game files.</span>
+          </li>
+          <li>
+            <span class="spec-index">03</span>
+            <span data-i18n="spec3">Targeted uninstallation: removes only the mod files from the game and its folder in <code>mods/</code>.</span>
+          </li>
+          <li>
+            <span class="spec-index">04</span>
+            <span data-i18n="spec4">Saves your game directory in <code>path.txt</code> for subsequent launches.</span>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="actions-col">
+        <div class="actions-group">
+          <a class="btn btn-primary" href="https://github.com/Aurele879/Cyberdeck/releases/latest" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="btnDirect">Download</span>
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </a>
+
+          <a class="btn btn-secondary" href="https://github.com/Aurele879/Cyberdeck" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="btnGithub">GitHub Repository</span>
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="meta-block">
+          <strong data-i18n="installTitle">Installation</strong>
+          <span data-i18n="installDesc">Download the latest release, place the executable in an empty folder, and run the <code>.exe</code> file.</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <span>Cyberdeck — Cyberpunk 2077 Mod Manager</span>
+    <span data-i18n="footerRight">Open-source on GitHub</span>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        pageTitle: 'Cyberdeck — Cyberpunk 2077 Mod Manager',
+        kicker: 'CLI Utility — Windows 10 & 11',
+        lead: 'Command-line mod manager to install, list, and remove your mods in Cyberpunk 2077.',
+        howTitle: 'How it works',
+        howDesc: 'Cyberdeck centralizes your mod archives without a heavy graphical interface. Everything runs from the keyboard in the main terminal menu.',
+        spec1: 'Multi-selection of <code>.zip</code> archives through the native Windows file dialog.',
+        spec2: 'Extraction path validation and conflict warning before overwriting existing game files.',
+        spec3: 'Targeted uninstallation: removes only the mod files from the game and its folder in <code>mods/</code>.',
+        spec4: 'Saves your game directory in <code>path.txt</code> for subsequent launches.',
+        btnDirect: 'Download',
+        btnGithub: 'GitHub Repository',
+        installTitle: 'Installation',
+        installDesc: 'Download the latest release, place the executable in an empty folder, and run the <code>.exe</code> file.',
+        footerRight: 'Open-source on GitHub',
+        toggleLabel: 'FR'
+      },
+      fr: {
+        pageTitle: 'Cyberdeck — Gestionnaire de Mods Cyberpunk 2077',
+        kicker: 'Utilitaire CLI — Windows 10 & 11',
+        lead: 'Gestionnaire de mods en ligne de commande pour installer, lister et retirer vos mods dans Cyberpunk 2077.',
+        howTitle: 'Fonctionnement',
+        howDesc: "Cyberdeck centralise la gestion de vos archives de mods sans interface graphique lourde. Tout s'effectue au clavier depuis le menu principal du terminal.",
+        spec1: 'Sélection multiple d\'archives <code>.zip</code> via la boîte de dialogue native Windows.',
+        spec2: 'Vérification des chemins d\'extraction et alerte avant d\'écraser des fichiers existants du jeu.',
+        spec3: 'Désinstallation ciblée : supprime uniquement les fichiers du mod dans le jeu et son dossier dans <code>mods/</code>.',
+        spec4: 'Mémorisation du répertoire du jeu dans <code>path.txt</code> pour les lancements suivants.',
+        btnDirect: 'Télécharger',
+        btnGithub: 'Depot GitHub',
+        installTitle: 'Installation',
+        installDesc: 'Téléchargez la dernière version, placez l\'exécutable dans un dossier vide et lancez le fichier <code>.exe</code>.',
+        footerRight: 'Code source ouvert sur GitHub',
+        toggleLabel: 'EN'
+      }
+    };
+
+    let currentLang = 'en';
+    const toggleBtn = document.getElementById('langToggle');
+
+    toggleBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'fr' : 'en';
+      const dict = translations[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = dict.pageTitle;
+      toggleBtn.textContent = dict.toggleLabel;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+    });
+  </script>
+</body>
+</html>
