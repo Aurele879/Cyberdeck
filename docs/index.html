@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyberdeck — Cyberpunk 2077 Mod Manager</title>
-  <meta name="description" content="Cyberdeck is a lightweight command-line mod manager for Cyberpunk 2077 on Windows 10 and 11." />
+  <title>Cyberdeck — Gaming Mod Manager</title>
+  <meta name="description" content="Cyberdeck is a lightweight command-line mod manager for your games on Windows 10 and 11." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -372,7 +372,7 @@
           <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">FR</button>
         </div>
         <h1>Cyberdeck</h1>
-        <p class="lead" data-i18n="lead">Command-line mod manager to install, list, and remove your mods in Cyberpunk 2077.</p>
+        <p class="lead" data-i18n="lead">Universal command-line mod manager to install, list, and remove your mods in games.</p>
       </div>
     </header>
 
@@ -381,21 +381,21 @@
       <div class="editorial-col">
         <h2 data-i18n="howTitle">How it works</h2>
         <p data-i18n="howDesc">
-          Cyberdeck centralizes your mod archives without a heavy graphical interface. Everything runs from the keyboard in the main terminal menu.
+          Originally designed for Cyberpunk 2077, Cyberdeck is now a universal mod manager that centralizes your mod archives without a heavy graphical interface. Everything runs from the keyboard in the main terminal menu.
         </p>
 
         <ul class="spec-list">
           <li>
             <span class="spec-index">01</span>
-            <span data-i18n="spec1">Multi-selection of <code>.zip</code> archives through the native Windows file dialog.</span>
+            <span data-i18n="spec1">Selection of a <code>.zip</code> archive through the native Windows file dialog.</span>
           </li>
           <li>
             <span class="spec-index">02</span>
-            <span data-i18n="spec2">Extraction path validation and conflict warning before overwriting existing game files.</span>
+            <span data-i18n="spec2">Extraction path validation before extracting files into your game directory.</span>
           </li>
           <li>
             <span class="spec-index">03</span>
-            <span data-i18n="spec3">Targeted uninstallation: removes only the mod files from the game and its folder in <code>mods/</code>.</span>
+            <span data-i18n="spec3">Targeted uninstallation: removes only the mod files from the game and its manifest in <code>tree/</code>.</span>
           </li>
           <li>
             <span class="spec-index">04</span>
@@ -433,21 +433,21 @@
   </main>
 
   <footer>
-    <span>Cyberdeck — Cyberpunk 2077 Mod Manager</span>
+    <span>Cyberdeck — Gaming Mod Manager</span>
     <span data-i18n="footerRight">Open-source on GitHub</span>
   </footer>
 
   <script>
     const translations = {
       en: {
-        pageTitle: 'Cyberdeck — Cyberpunk 2077 Mod Manager',
+        pageTitle: 'Cyberdeck — Gaming Mod Manager',
         kicker: 'CLI Utility — Windows 10 & 11',
-        lead: 'Command-line mod manager to install, list, and remove your mods in Cyberpunk 2077.',
+        lead: 'Universal command-line mod manager to install, list, and remove your mods in games.',
         howTitle: 'How it works',
-        howDesc: 'Cyberdeck centralizes your mod archives without a heavy graphical interface. Everything runs from the keyboard in the main terminal menu.',
-        spec1: 'Multi-selection of <code>.zip</code> archives through the native Windows file dialog.',
-        spec2: 'Extraction path validation and conflict warning before overwriting existing game files.',
-        spec3: 'Targeted uninstallation: removes only the mod files from the game and its folder in <code>mods/</code>.',
+        howDesc: 'Originally designed for Cyberpunk 2077, Cyberdeck is now a universal mod manager that centralizes your mod archives without a heavy graphical interface. Everything runs from the keyboard in the main terminal menu.',
+        spec1: 'Selection of a <code>.zip</code> archive through the native Windows file dialog.',
+        spec2: 'Extraction path validation before extracting files into your game directory.',
+        spec3: 'Targeted uninstallation: removes only the mod files from the game and its manifest in <code>tree/</code>.',
         spec4: 'Saves your game directory in <code>path.txt</code> for subsequent launches.',
         btnDirect: 'Download',
         btnGithub: 'GitHub Repository',
@@ -457,17 +457,17 @@
         toggleLabel: 'FR'
       },
       fr: {
-        pageTitle: 'Cyberdeck — Gestionnaire de Mods Cyberpunk 2077',
+        pageTitle: 'Cyberdeck — Gestionnaire de Mods Universel',
         kicker: 'Utilitaire CLI — Windows 10 & 11',
-        lead: 'Gestionnaire de mods en ligne de commande pour installer, lister et retirer vos mods dans Cyberpunk 2077.',
+        lead: 'Gestionnaire de mods universel en ligne de commande pour installer, lister et retirer vos mods dans vos jeux.',
         howTitle: 'Fonctionnement',
-        howDesc: "Cyberdeck centralise la gestion de vos archives de mods sans interface graphique lourde. Tout s'effectue au clavier depuis le menu principal du terminal.",
-        spec1: 'Sélection multiple d\'archives <code>.zip</code> via la boîte de dialogue native Windows.',
-        spec2: 'Vérification des chemins d\'extraction et alerte avant d\'écraser des fichiers existants du jeu.',
-        spec3: 'Désinstallation ciblée : supprime uniquement les fichiers du mod dans le jeu et son dossier dans <code>mods/</code>.',
+        howDesc: "Conçu à l'origine pour Cyberpunk 2077, Cyberdeck est désormais un gestionnaire de mods universel qui centralise vos archives sans interface graphique lourde. Tout s'effectue au clavier depuis le menu principal du terminal.",
+        spec1: 'Sélection d\'une archive <code>.zip</code> via la boîte de dialogue native Windows.',
+        spec2: 'Vérification des chemins d\'extraction avant d\'extraire les fichiers dans le dossier du jeu.',
+        spec3: 'Désinstallation ciblée : supprime uniquement les fichiers du mod dans le jeu et son manifeste dans <code>tree/</code>.',
         spec4: 'Mémorisation du répertoire du jeu dans <code>path.txt</code> pour les lancements suivants.',
         btnDirect: 'Télécharger',
-        btnGithub: 'Depot GitHub',
+        btnGithub: 'Dépôt GitHub',
         installTitle: 'Installation',
         installDesc: 'Téléchargez la dernière version, placez l\'exécutable dans un dossier vide et lancez le fichier <code>.exe</code>.',
         footerRight: 'Code source ouvert sur GitHub',
