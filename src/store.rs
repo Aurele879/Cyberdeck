@@ -12,6 +12,7 @@ pub struct ModManifest {
 }
 
 pub fn delete_mod(manifest_path: &str, dest_dir: &str) -> Result<(), Box<dyn Error>> {
+    // Deletes the files listed in the JSON manifest, then deletes the manifest.
     let manifest_file = Path::new(manifest_path);
     let content = fs::read_to_string(manifest_file)?;
     let manifest: ModManifest = serde_json::from_str(&content)?;
@@ -29,12 +30,13 @@ pub fn delete_mod(manifest_path: &str, dest_dir: &str) -> Result<(), Box<dyn Err
     Ok(())
 }
 
-pub fn save_mod(mod_path: &str, tree_dir: Option<&str>) -> Result<PathBuf, Box<dyn Error>> {
+pub fn save_mod(mod_path: &str) -> Result<PathBuf, Box<dyn Error>> {
+    // Saves the list of files from a ZIP archive into a JSON manifest under tree/.
     let archive_path = Path::new(mod_path);
     let mod_name = archive_path
         .file_stem()
         .and_then(|s| s.to_str())
-        .ok_or("Impossible d'extraire le nom du mod depuis le chemin")?
+        .ok_or("[!] Failed to extract mod name from path")?
         .to_string();
 
     let file = File::open(archive_path)?;
@@ -44,7 +46,9 @@ pub fn save_mod(mod_path: &str, tree_dir: Option<&str>) -> Result<PathBuf, Box<d
     for i in 0..archive.len() {
         let entry = archive.by_index(i)?;
         if entry.is_file() {
-            files.push(entry.name().to_string());
+            if let Some(enclosed) = entry.enclosed_name() {
+                files.push(enclosed.to_string_lossy().into_owned());
+            }
         }
     }
 
@@ -53,7 +57,7 @@ pub fn save_mod(mod_path: &str, tree_dir: Option<&str>) -> Result<PathBuf, Box<d
         files,
     };
 
-    let target_dir = Path::new(tree_dir.unwrap_or("tree"));
+    let target_dir = Path::new("tree");
     fs::create_dir_all(target_dir)?;
 
     let output_path = target_dir.join(format!("{mod_name}.json"));
@@ -64,6 +68,7 @@ pub fn save_mod(mod_path: &str, tree_dir: Option<&str>) -> Result<PathBuf, Box<d
 }
 
 pub fn extract_to(archive_path: &str, dest_dir: &str) -> Result<(), Box<dyn Error>> {
+    // Extracts the contents of a ZIP archive into the specified destination folder.
     let file = File::open(Path::new(archive_path))?;
     let mut archive = ZipArchive::new(file)?;
     let dest = Path::new(dest_dir);
@@ -87,4 +92,25 @@ pub fn extract_to(archive_path: &str, dest_dir: &str) -> Result<(), Box<dyn Erro
     }
 
     Ok(())
+}
+
+pub fn get_mods_list() -> Vec<String> {
+    // Returns the sorted list of mod names present in tree/ (without the .json extension).
+    let mut mods = Vec::new();
+    let entries = match fs::read_dir("tree") {
+        Ok(entries) => entries,
+        Err(_) => return mods,
+    };
+
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|e| e.to_str()) == Some("json") {
+            if let Some(stem) = path.file_stem().and_then(|s| s.to_str()) {
+                mods.push(stem.to_string());
+            }
+        }
+    }
+
+    mods.sort();
+    mods
 }
