@@ -1,16 +1,18 @@
-## 🌃 Cyberdeck
+# 🌃 Cyberdeck
 <p align="center">
-  <img src="assets/logo.png"></img>
+  <img src="assets/logo.png" alt="Cyberdeck logo" />
 </p>
 
 ## 📖 Overview
-A mod manager for cyberpunk 2077, can be used to install, uninstall, and check what mods are installed in the game files.
+A universal CLI mod manager designed for games that install mods by dragging and dropping files into the game directory.
+
+Originally written in Python, it has been rewritten in Rust for better efficiency.
 
 ## 📦 Requirements
 - Windows 10 or 11
 
 ## ⚙️ Installation
-Download the latest release, put it in an empty folder, execute the .exe file and enjoy.
+*WIP*
 
 ## 🚀 Usage
-The GUI is command line only, everything is made arround the main menu where you can navigate using your keyboard numbers.
+*WIP*
