@@ -1,63 +1,14 @@
-use std::io::{self, Write};
+use std::fs;
 
-
-fn display_title() {
-    let logo = r#"
-               ##############               
-           ######################           
-        ############################        
-      ############*********###########      
-    ###########****:    :****###*#######    
-   ######***::::*::      ::*::::****#####   
-  ######**:                      :***#####  
- #######**:                      :***###### 
- #######***:                    ::***######    ██████╗██╗   ██╗██████╗ ███████╗██████╗ ██████╗ ███████╗ ██████╗██╗  ██╗
-######**:::       ::*****:        ::***#####  ██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗██╔══██╗██╔════╝██╔════╝██║ ██╔╝
-#####**:         :*********         :***####  ██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝██║  ██║█████╗  ██║     █████╔╝ 
-#####**:         :***##****         :***####  ██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗██║  ██║██╔══╝  ██║     ██╔═██╗ 
-#####***:::       :******:        ::***#####  ╚██████╗   ██║   ██████╔╝███████╗██║  ██║██████╔╝███████╗╚██████╗██║  ██╗
- ######****:         :::        ::****#####    ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═════╝ ╚══════╝ ╚═════╝╚═╝  ╚═╝
- #######**:                      :***###### 
-  ######**:                      :***#####  
-   ######***:::::::      :::::::****#####   
-    ######*********:    :*********######    
-      ###########**********###########      
-        ############*****###########        
-           ######################           
-               ##############               
-"#;
-    println!("{logo}");
-}
-
-fn input(prompt: &str) -> String {
-    print!("{}", prompt);
-    io::stdout().flush().expect("Impossible de vider stdout");
-
-    let mut buffer = String::new();
-    io::stdin()
-        .read_line(&mut buffer)
-        .expect("Erreur lors de la lecture");
-
-    buffer.trim().to_string()
-}
-
-fn clear_terminal() {
-    print!("\x1B[2J\x1B[3J\x1B[1;1H");
-    io::stdout().flush().expect("Impossible de vider stdout");
-}
-
-fn display_prompt() -> String {
-    println!("Enter << /help >> to see commands !");
-    let prompt = input("->");
-
-    return prompt;
-}
+mod store;
+mod cli;
 
 fn main() {
+    let _ = fs::create_dir_all("tree");
     loop {
-    clear_terminal();
-    display_title();
-    let prompt = display_prompt();
+    cli::clear_terminal();
+    cli::display_title();
+    let prompt = cli::display_prompt();
     println!("{prompt}"); 
     }
 }
